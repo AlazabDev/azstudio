@@ -16,15 +16,15 @@ edges line up with the card text.
 
 ## Project info
 
-**URL**: https://lovable.dev/projects/ed798653-3aab-4b89-bc12-418b54b0a6db
+**URL**: [https://design.alazab.com](https://github.com/AlazabDev/azstudio)
 
 ## How can I edit this code?
 
 There are several ways of editing your application.
 
-**Use Lovable**
+**Use Alazab**
 
-Simply visit the [Lovable Project](https://design.alazab.com) and start prompting.
+Simply visit the [Project]([https://design.alazab.com](https://github.com/AlazabDev/studio)) and start prompting.
 
 Changes made via Lovable will be committed automatically to this repo.
 
