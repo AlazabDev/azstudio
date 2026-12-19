@@ -1,110 +1,28 @@
-import { useParams, Link } from "react-router-dom";
-import { projects, imageAt } from "@/data/projects";
-import { CardGrid } from "@/components/card-grid";
-import { SiteNav } from "@/components/site-nav";
-import { SiteFooter } from "@/components/site-footer";
+import { Link, useParams } from "react-router-dom";
+import { ArrowUpRight, Box } from "lucide-react";
+import { Page, CoverImage } from "@/design/components";
+import { useLocale } from "@/design/locale";
+import { catalog, collections, getItem, imageUrl } from "@/design/catalog";
+import NotFound from "./NotFound";
 
-const Project = () => {
-  const { id } = useParams<{ id: string }>();
-  const index = projects.findIndex((p) => p.id === id);
-  const project = projects[index];
-
-  if (!project) {
-    return (
-      <div className="min-h-screen bg-black text-white flex items-center justify-center">
-        <div className="text-center">
-          <h1 className="text-2xl font-medium mb-4">Project not found</h1>
-          <Link to="/" className="text-muted-foreground hover:text-white transition-colors">
-            ← Back to home
-          </Link>
+export default function Project() {
+  const { id } = useParams<{id:string}>();
+  const { t, locale } = useLocale();
+  const asset = id ? getItem(id) : undefined;
+  if (!asset) return <NotFound/>;
+  const collection = collections.find(c=>c.id===asset.collection)!;
+  const title = asset.collection==="designs" ? t("مرجع تصميم داخلي", "Interior design reference") : asset.title;
+  const related = catalog.filter(a=>a.collection===asset.collection&&a.group===asset.group&&a.id!==asset.id).slice(0,4);
+  return <Page title={title}>
+    <section className="shell detail-wrap"><nav className="breadcrumbs" aria-label={t("مسار التنقل", "Breadcrumb")}><Link to="/gallery">{t("المعرض", "Gallery")}</Link><span>/</span><Link to={`/gallery?collection=${asset.collection}`}>{locale==="ar"?collection.ar:collection.en}</Link></nav>
+      <div className="detail-grid">
+        <div className="detail-media">{asset.collection==="models"?<div className="model-image model-detail"><Box size={100} strokeWidth={1}/><span>{asset.format.toUpperCase()}</span></div>:<CoverImage src={imageUrl(asset,1200)} fallback={asset.thumbnail??asset.url} alt={asset.title} eager/>}</div>
+        <div className="detail-content"><p className="eyebrow">{locale==="ar"?collection.ar:collection.en}</p><h1>{title}</h1><p className="asset-reference" dir="ltr">{asset.name}</p><p>{asset.collection==="models"?t("ملف نموذج من مكتبة العزب. افتح الملف الأصلي لاستخدامه في تطبيق متوافق مع صيغة الملف.", "A model from the ALAZAB library. Open the original in an application compatible with its file format."):t("عنصر من مكتبة المراجع التصميمية الخاصة بالعزب. يمكن استخدامه عند مناقشة اختيار الأسلوب أو الخامات أو تفاصيل المشروع.", "An item from the ALAZAB design reference library, useful when discussing style, finishes or project details.")}</p>
+          <dl className="asset-facts"><div><dt>{t("الصيغة", "Format")}</dt><dd>{asset.format.toUpperCase()}</dd></div><div><dt>{t("الحجم", "File size")}</dt><dd>{(asset.bytes/1024).toFixed(1)} KB</dd></div></dl>
+          <div className="detail-actions"><Link className="btn btn-navy" to={`/contact?reference=${encodeURIComponent(asset.name)}`}>{t("ناقش هذا التصميم", "Discuss this reference")}<ArrowUpRight size={19}/></Link><a className="text-link" href={asset.url} target="_blank" rel="noreferrer">{t("فتح الملف الأصلي", "Open original file")}<ArrowUpRight size={18}/></a></div>
         </div>
       </div>
-    );
-  }
-
-  // Wrap around, so the first and last projects still have two neighbors —
-  // an empty slot in a 50%-wide grid is half a row of black. Below 3
-  // projects the strip renders nothing: wrap-around cannot produce two
-  // distinct neighbors, and one "more project" is not a browsing offer.
-  const count = projects.length;
-  const neighbors =
-    count >= 3
-      ? [projects[(index - 1 + count) % count], projects[(index + 1) % count]]
-      : [];
-  const title = project.titleMasked.replace("\n", " ").replace(".", "");
-
-  return (
-    <div className="min-h-screen bg-black text-white">
-      <SiteNav />
-
-      {/* Hero image — full-bleed, so it needs a much wider source than a card */}
-      <div className="w-full aspect-[16/9] max-h-[70vh] overflow-hidden bg-[#111]">
-        <img
-          src={imageAt(project.image, 2400)}
-          alt={title}
-          className="w-full h-full object-cover"
-        />
-      </div>
-
-      {/* Details — left edge lines up with the nav and the other pages */}
-      <div className="site-shell py-16">
-        <div className="max-w-3xl">
-          <nav aria-label="Breadcrumb" className="mb-6">
-            <ol className="flex items-center gap-2 text-sm">
-              <li>
-                <Link
-                  to="/"
-                  className="inline-flex h-11 items-center text-[#666] transition-colors hover:text-white"
-                >
-                  Work
-                </Link>
-              </li>
-              <li aria-hidden className="text-[#444]">
-                /
-              </li>
-              <li className="text-[#aaa]" aria-current="page">
-                {title}
-              </li>
-            </ol>
-          </nav>
-
-          <h1 className="text-4xl md:text-5xl font-bold tracking-tight mb-8">
-            {title}
-          </h1>
-
-          {/* dt/dd have to sit inside a dl to be valid HTML */}
-          <dl className="flex gap-12 mb-12 text-sm border-b border-[#333] pb-8">
-            <div>
-              <dt className="text-[#666] uppercase tracking-widest text-xs mb-1">Year</dt>
-              <dd className="text-white">{project.year}</dd>
-            </div>
-            <div>
-              <dt className="text-[#666] uppercase tracking-widest text-xs mb-1">Location</dt>
-              <dd className="text-white">{project.location}</dd>
-            </div>
-          </dl>
-
-          <p className="text-[#aaa] text-lg leading-relaxed">
-            {project.description}
-          </p>
-        </div>
-      </div>
-
-      {/* More Projects — the real CardGrid component, not a copy of its DOM:
-          it brings the touch-device CardManager, without which card photos
-          never activate on phones (they idle at opacity 0). */}
-      {neighbors.length > 0 && (
-        <div className="border-t border-[#333]">
-          <div className="site-shell py-10">
-            <h2 className="text-xs text-[#666] uppercase tracking-widest mb-6">More Projects</h2>
-          </div>
-          <CardGrid cards={neighbors} />
-        </div>
-      )}
-
-      <SiteFooter />
-    </div>
-  );
-};
-
-export default Project;
+    </section>
+    {related.length>0&&<section className="shell section-block"><div className="section-heading"><h2>{t("عناصر ذات صلة", "Related references")}</h2></div><div className="asset-grid">{related.map(a=><Link key={a.id} to={`/project/${a.id}`} className="asset-card">{a.collection==="models"?<div className="model-image"><Box size={55}/><span>{a.format.toUpperCase()}</span></div>:<CoverImage src={imageUrl(a,360)} fallback={a.thumbnail??a.url} alt={a.title}/>}<div className="asset-caption"><h2>{a.title}</h2><ArrowUpRight size={18}/></div></Link>)}</div></section>}
+  </Page>;
+}

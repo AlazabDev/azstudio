@@ -1,91 +1,51 @@
-# Architecture & Interior Design Studio — website template
+# ALAZAB Design
 
-A portfolio site for a studio that does both the buildings and the rooms inside
-them. Five pages: the work (a full-bleed project grid), a project case study, an
-about page, a team page, and an enquiry form.
+Architecture and interior design website for `design.alazab.com`.
 
-The hero and the card headlines both show a picture through the letters. The hero
-draws video frames onto a canvas; the cards use a still photo with
-`background-clip: text`, which needs no JavaScript. Both fall back to a plain
-headline if the browser cannot do it, and both hold still for anyone who asks for
-reduced motion.
+## Development
 
-Project content lives in one file: `src/data/projects.ts`. The page gutter is one
-CSS class, `.site-shell`, shared by the nav and every page so their left and right
-edges line up with the card text.
+Use Node.js 24 and the committed npm lockfile.
 
-## Project info
-
-**URL**: [https://design.alazab.com](https://github.com/AlazabDev/azstudio)
-
-## How can I edit this code?
-
-There are several ways of editing your application.
-
-**Use Alazab**
-
-Simply visit the [Project]([https://design.alazab.com](https://github.com/AlazabDev/studio)) and start prompting.
-
-Changes made via Lovable will be committed automatically to this repo.
-
-**Use your preferred IDE**
-
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
-
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
-
-Follow these steps:
-
-```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
-
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
-
-# Step 3: Install the necessary dependencies.
-npm i
-
-# Step 4: Start the development server with auto-reloading and an instant preview.
+```bash
+npm ci
 npm run dev
+npm test
+npm run typecheck
+npm run lint
+npm run build
+npm run preview
 ```
 
-**Edit a file directly in GitHub**
+The production output is `dist/`. The catalogue is generated from the original
+Cloudinary inventory before development, type checking and production builds.
+Do not edit the ignored generated catalogue directly.
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+## Content and assets
 
-**Use GitHub Codespaces**
+- `src/assets/designs/`: supplied design reference thumbnails.
+- `src/assets/cloudinary/`: original Cloudinary inventory JSON files.
+- `src/assets/team/`: documented team names, roles and actual photographs.
+- `src/design/site.ts`: site identity, contact and service definitions.
+- `src/design/locale.tsx`: Arabic/English language preference and direction.
+- `scripts/generate-catalog.mjs`: validated, deduplicated compact catalogue.
 
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
+The public site presents reference collections, not invented client case
+studies. Records marked inactive or listed-only, zero-byte assets, unsupported
+formats and unexpected delivery hosts are excluded. A signed-in or database
+connection is not needed to browse the public site.
 
-## What technologies are used for this project?
+## Enquiries
 
-This project is built with:
+The enquiry form opens a populated email draft addressed to the company's
+contact mailbox. It does not claim a message was sent or store personal data.
+Visitors can copy the draft if their email client does not open.
 
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
+The existing Supabase integration is preserved without schema, permission,
+credential or project changes. Connecting an automated enquiry service requires
+verification of the intended Supabase project and a separate submission design.
 
-## How can I deploy this project?
+## Production
 
-Simply open [Lovable](https://design.alazab.com) and click on Share -> Publish.
-
-## Can I connect a custom domain to project?
-
-Yes, you can!
-
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
-
-Read more here: [Setting up a custom domain](https://design.alazab.com)
-
-# ./tailwind-plus folder:
-
-The tailwind-plus folder contains tailwind components and themes to be used as inspiration for the project. DO NOT REMOVE THE FOLDER UNLESS SPECIFICALLY TOLD TO DO SO
+See [production handoff](docs/production-handoff.md) for the deployment
+checklist. Serve the `dist/` directory with SPA route fallback and TLS on
+`design.alazab.com`. The app's metadata, sitemap and robots file use that domain.

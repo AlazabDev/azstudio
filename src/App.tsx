@@ -1,37 +1,30 @@
-import { Toaster } from "@/components/ui/toaster";
-import { Toaster as Sonner } from "@/components/ui/sonner";
-import { TooltipProvider } from "@/components/ui/tooltip";
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { lazy, Suspense } from "react";
+import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
+import { LocaleProvider, useLocale } from "@/design/locale";
+import { ScrollToTop } from "@/components/scroll-to-top";
 import Index from "./pages/Index";
-import Project from "./pages/Project";
 import About from "./pages/About";
+import Services from "./pages/Services";
 import OurTeam from "./pages/OurTeam";
 import Contact from "./pages/Contact";
+import Privacy from "./pages/Privacy";
 import NotFound from "./pages/NotFound";
-import { ScrollToTop } from "@/components/scroll-to-top";
-
-const queryClient = new QueryClient();
-
-const App = () => (
-  <QueryClientProvider client={queryClient}>
-    <TooltipProvider>
-      <Toaster />
-      <Sonner />
-      <BrowserRouter>
-        <ScrollToTop />
-        <Routes>
-          <Route path="/" element={<Index />} />
-          <Route path="/project/:id" element={<Project />} />
-          <Route path="/about" element={<About />} />
-          <Route path="/our-team" element={<OurTeam />} />
-          <Route path="/contact" element={<Contact />} />
-          {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
-          <Route path="*" element={<NotFound />} />
-        </Routes>
-      </BrowserRouter>
-    </TooltipProvider>
-  </QueryClientProvider>
-);
-
-export default App;
+const Gallery = lazy(() => import("./pages/Gallery"));
+const Project = lazy(() => import("./pages/Project"));
+function Loading() { const { t } = useLocale(); return <div role="status" className="route-loading">{t("جارٍ التحميل…", "Loading…")}</div>; }
+export default function App() {
+  return <LocaleProvider><BrowserRouter><ScrollToTop/><Suspense fallback={<Loading/>}><Routes>
+    <Route path="/" element={<Index/>}/>
+    <Route path="/gallery" element={<Gallery/>}/>
+    <Route path="/designs" element={<Navigate to="/gallery?collection=designs" replace/>}/>
+    <Route path="/materials" element={<Navigate to="/gallery?collection=materials" replace/>}/>
+    <Route path="/models" element={<Navigate to="/gallery?collection=models" replace/>}/>
+    <Route path="/project/:id" element={<Project/>}/>
+    <Route path="/services" element={<Services/>}/>
+    <Route path="/about" element={<About/>}/>
+    <Route path="/our-team" element={<OurTeam/>}/>
+    <Route path="/contact" element={<Contact/>}/>
+    <Route path="/privacy" element={<Privacy/>}/>
+    <Route path="*" element={<NotFound/>}/>
+  </Routes></Suspense></BrowserRouter></LocaleProvider>;
+}
