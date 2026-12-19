@@ -23,3 +23,9 @@ src/design/catalog.generated.json
 *.njsproj
 *.sln
 *.sw?
+
+# Never add server credentials to public frontend environment files.
+.env*
+!.env.example
+
+/public/decoders/

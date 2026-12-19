@@ -98,3 +98,79 @@ remote image requests were fulfilled using the previously downloaded real
 CDN files because direct outbound browser access was unavailable. The
 original CDN downloads and ten resized cover downloads were verified
 separately. All eleven portfolio cover images are local site assets.
+
+## Studio production release — 2026-12-19
+
+Branch: `studio-production`, repository: `AlazabDev/studio`. This is the
+public Studio website, independent of the Forma engineering application
+in `AlazabDev/design`. No private engineering or Nextcloud service is
+proxied, reconfigured or exposed.
+
+### Release gate and configuration
+
+Use Node 24 and npm with the committed package-lock.json. The repository
+contains historical Bun lockfiles; npm is the release package manager.
+
+```bash
+npm ci
+npm run check:production
+```
+
+The GitHub Actions workflow performs the same checks and uploads the
+verified static artifact. Build-time configuration:
+`VITE_FORMA_HUB_URL` accepts a verified HTTPS portal URL without credentials,
+query or hash; if unset, the link is not displayed. The test URL is not an
+assertion of a working Autodesk login or a production portal.
+
+After confirming the target host and reverse proxy, deploy via the included
+Dockerfile and Compose definition. Ensure the selected port is free before
+starting anything, choose `STUDIO_PORT` if 8088 is occupied, and do not
+replace an existing virtual host.
+
+```bash
+docker compose config
+docker compose build studio
+docker compose run --rm --no-deps studio nginx -t
+docker compose up -d studio
+curl --fail --silent --show-error http://127.0.0.1:8088/healthz
+```
+
+Configure the verified external TLS reverse proxy to forward only the public
+Studio hostname to this loopback service. Confirm the health endpoint, a
+direct `/work` URL, a direct portfolio detail, `/sitemap.xml`, and a missing
+route returns HTTP 404. The original production host is unchanged.
+
+### Technical verification
+
+- Reproducible clean npm installation on Node 24.
+- React Router 7, Vite 8, current compatible build dependencies.
+- All five catalogue tests passed; TypeScript and production build passed.
+- ESLint completed without errors; three pre-existing Fast Refresh warnings.
+- npm audit returned zero known vulnerabilities for the installed lockfile
+  at the time of the check, including development dependencies.
+- 19 indexable routes and 3,180 asset URL variants have generated metadata;
+  asset detail routes are noindex. This is static route metadata, not
+  server-rendered page content.
+- The catalogue retains 1,591 eligible assets and the portfolio retains
+  all 1,042 eligible visual references. 161 GLB models can be previewed
+  on demand; the remaining 3DS model retains an original download link.
+- Static Nginx configuration includes CSP, content-type protection, frame
+  restrictions, immutable fingerprinted asset caching, and a real 404.
+- Docker/Nginx binaries were not available in the development runner;
+  container execution and origin validation remain deployment gates.
+
+The public domain returned HTTP 503 when probed from the development
+environment. No server, DNS, account credentials, database or main branch
+has been changed. The Alazab documentation index at /az/ was readable;
+no authorized write interface was available, so this handoff serves as
+the durable release record.
+
+Browser QA passed with the production content security policy on desktop
+(1440px) and mobile (390px): portfolio navigation, canonical metadata,
+configured portal link, mobile home and gallery without horizontal overflow,
+and an opt-in GLB preview. The GLB was the actual downloaded Cloudinary
+model (18,012 bytes, Draco-compressed); Playwright fulfilled its original
+CDN URL with those bytes because direct browser egress is restricted. The
+locally hosted Draco WASM decoder loaded successfully, and no uncaught page
+JavaScript errors were recorded in the final tested journeys. The individual
+remaining models and live engineering portal were not exhaustively tested.

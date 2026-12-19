@@ -1,6 +1,7 @@
 import { lazy, Suspense } from "react";
 import { BrowserRouter, Routes, Route, Navigate, useSearchParams } from "react-router-dom";
 import { LocaleProvider, useLocale } from "@/design/locale";
+import { ErrorBoundary } from "@/design/ErrorBoundary";
 import { ScrollToTop } from "@/components/scroll-to-top";
 import Index from "./pages/Index";
 import About from "./pages/About";
@@ -21,7 +22,7 @@ function LibraryRedirect() {
   return <Navigate replace to={`/gallery?collection=${target}`}/>;
 }
 export default function App() {
-  return <LocaleProvider><BrowserRouter><ScrollToTop/><Suspense fallback={<Loading/>}><Routes>
+  return <LocaleProvider><BrowserRouter><ErrorBoundary><ScrollToTop/><Suspense fallback={<Loading/>}><Routes>
     <Route path="/" element={<Index/>}/>
     <Route path="/work" element={<Work/>}/>
     <Route path="/work/:slug" element={<WorkDetail/>}/>
@@ -38,5 +39,5 @@ export default function App() {
     <Route path="/contact" element={<Contact/>}/>
     <Route path="/privacy" element={<Privacy/>}/>
     <Route path="*" element={<NotFound/>}/>
-  </Routes></Suspense></BrowserRouter></LocaleProvider>;
+  </Routes></Suspense></ErrorBoundary></BrowserRouter></LocaleProvider>;
 }

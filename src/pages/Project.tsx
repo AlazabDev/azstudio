@@ -5,6 +5,7 @@ import { Page, CoverImage } from "@/design/components";
 import { useLocale } from "@/design/locale";
 import { catalog, collections, getItem, imageUrl } from "@/design/catalog";
 import NotFound from "./NotFound";
+import { ModelPreview } from "@/design/ModelPreview";
 
 export default function Project() {
   const { id } = useParams<{id:string}>();
@@ -18,7 +19,7 @@ export default function Project() {
   return <Page title={title}>
     <section className="shell detail-wrap"><nav className="breadcrumbs" aria-label={t("مسار التنقل", "Breadcrumb")}><Link to="/gallery">{t("المعرض", "Gallery")}</Link><span>/</span><Link to={`/gallery?collection=${asset.collection}`}>{locale==="ar"?collection.ar:collection.en}</Link></nav>
       <div className="detail-grid">
-        <div className="detail-media">{asset.collection==="models"?<div className="model-image model-detail"><Box size={100} strokeWidth={1}/><span>{asset.format.toUpperCase()}</span></div>:<button type="button" className="detail-image-button" onClick={()=>zoomRef.current?.showModal()} aria-label={t("تكبير الصورة", "Enlarge image")}><CoverImage src={imageUrl(asset,1200)} fallback={asset.thumbnail??asset.url} alt={asset.title} eager/><span className="zoom-chip"><Maximize2 size={19}/>{t("تكبير", "Enlarge")}</span></button>}</div>
+        <div className="detail-media">{asset.collection==="models"?(asset.format==="glb"?<ModelPreview key={asset.id} url={asset.url} title={asset.title}/>:<div className="model-image model-detail"><Box size={100} strokeWidth={1}/><span>{asset.format.toUpperCase()}</span></div>):<button type="button" className="detail-image-button" onClick={()=>zoomRef.current?.showModal()} aria-label={t("تكبير الصورة", "Enlarge image")}><CoverImage src={imageUrl(asset,1200)} fallback={asset.thumbnail??asset.url} alt={asset.title} eager/><span className="zoom-chip"><Maximize2 size={19}/>{t("تكبير", "Enlarge")}</span></button>}</div>
         <div className="detail-content"><p className="eyebrow">{locale==="ar"?collection.ar:collection.en}</p><h1>{title}</h1><p className="asset-reference" dir="ltr">{asset.name}</p><p>{asset.collection==="models"?t("ملف نموذج من مكتبة العزب. افتح الملف الأصلي لاستخدامه في تطبيق متوافق مع صيغة الملف.", "A model from the ALAZAB library. Open the original in an application compatible with its file format."):t("عنصر من مكتبة المراجع التصميمية الخاصة بالعزب. يمكن استخدامه عند مناقشة اختيار الأسلوب أو الخامات أو تفاصيل المشروع.", "An item from the ALAZAB design reference library, useful when discussing style, finishes or project details.")}</p>
           <dl className="asset-facts"><div><dt>{t("الصيغة", "Format")}</dt><dd>{asset.format.toUpperCase()}</dd></div><div><dt>{t("الحجم", "File size")}</dt><dd>{(asset.bytes/1024).toFixed(1)} KB</dd></div></dl>
           <div className="detail-actions"><Link className="btn btn-navy" to={`/contact?reference=${encodeURIComponent(asset.name)}`}>{t("ناقش هذا التصميم", "Discuss this reference")}<ArrowUpRight size={19}/></Link><a className="text-link" href={asset.url} target="_blank" rel="noreferrer">{t("فتح الملف الأصلي", "Open original file")}<ArrowUpRight size={18}/></a></div>

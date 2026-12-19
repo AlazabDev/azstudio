@@ -47,8 +47,7 @@ verification of the intended Supabase project and a separate submission design.
 ## Production
 
 See [production handoff](docs/production-handoff.md) for the deployment
-checklist. Serve the `dist/` directory with SPA route fallback and TLS on
-`design.alazab.com`. The app's metadata, sitemap and robots file use that domain.
+checklist. Build and verify with `npm run check:production`. The output includes route-specific HTML metadata, sitemap, an HTTP 404 page and self-hosted model decoders. The canonical domain is `design.alazab.com`. Docker Compose provides a loopback-only static Nginx service on port 8088 by default; a verified external TLS reverse proxy is required.
 
 ## Selected work
 
@@ -60,3 +59,19 @@ or design-study images, accessible full-screen viewing, and a linked enquiry.
 Abu Auf portfolio includes 50 assets across five collections. The other six
 collections are identified as reference material, not proven completed work.
 The catalogue test checks exact membership against the original inventories.
+
+
+## Engineering portal and 3D models
+
+The Studio is a public website, separate from the authenticated engineering
+application maintained in the independent `AlazabDev/design` repository.
+Set `VITE_FORMA_HUB_URL` to its verified HTTPS URL before building, or leave
+the variable empty to hide the portal link. For Docker Compose, use
+`STUDIO_FORMA_HUB_URL`. No Autodesk or Nextcloud credentials belong in the
+public frontend.
+
+GLB reference pages offer on-demand browser previews with rotation and zoom.
+The viewer and locally hosted Draco, Basis and Meshopt decoders are loaded
+only as needed. Original file links remain available when previewing is
+unsupported, disabled or fails. The 3DS file is available as an original
+download only.

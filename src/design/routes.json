@@ -1,0 +1,50 @@
+{
+  "/": {
+    "ar": "التصميم المعماري والداخلي",
+    "en": "Architecture & interior design",
+    "descriptionAr": "العزب للتصميم المعماري والداخلي. معرض الأعمال والتصميمات والخامات والنماذج ثلاثية الأبعاد.",
+    "descriptionEn": "ALAZAB architecture and interiors. Explore selected work, design references, materials and 3D models."
+  },
+  "/work": {
+    "ar": "معرض الأعمال",
+    "en": "Selected work",
+    "descriptionAr": "معرض التصميمات التجارية والداخلية والواجهات ومجموعات الأرشيف المرئي.",
+    "descriptionEn": "Explore retail interiors, storefronts, brand visuals and visual reference collections."
+  },
+  "/gallery": {
+    "ar": "مكتبة التصميم",
+    "en": "Design library",
+    "descriptionAr": "تصفح التصميمات والخامات ونماذج ثلاثية الأبعاد من مكتبة العزب.",
+    "descriptionEn": "Browse the ALAZAB reference library of interiors, materials and 3D models."
+  },
+  "/services": {
+    "ar": "خدمات التصميم",
+    "en": "Design services",
+    "descriptionAr": "خدمات التصميم المعماري والداخلي والتجاري والمخططات والتصور ثلاثي الأبعاد.",
+    "descriptionEn": "Architecture, interior, retail, visualization, drawings and material studies."
+  },
+  "/about": {
+    "ar": "عن العزب",
+    "en": "About ALAZAB",
+    "descriptionAr": "تعرف على منهج العزب للتصميم المعماري والداخلي.",
+    "descriptionEn": "Discover ALAZAB's architectural and interior design approach."
+  },
+  "/our-team": {
+    "ar": "فريق التصميم",
+    "en": "Design team",
+    "descriptionAr": "تعرف على فريق العزب للتصميم.",
+    "descriptionEn": "Meet the ALAZAB design team."
+  },
+  "/contact": {
+    "ar": "ابدأ مشروعك",
+    "en": "Start your project",
+    "descriptionAr": "شارك تفاصيل مشروعك مع فريق العزب للتصميم.",
+    "descriptionEn": "Discuss your project brief with the ALAZAB design team."
+  },
+  "/privacy": {
+    "ar": "الخصوصية",
+    "en": "Privacy",
+    "descriptionAr": "تعرف على كيفية استخدام البيانات في موقع العزب للتصميم.",
+    "descriptionEn": "Read how the ALAZAB design website handles data."
+  }
+}
