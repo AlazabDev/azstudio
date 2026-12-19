@@ -1,122 +1,52 @@
-import { SiteNav } from "@/components/site-nav";
-import { SiteFooter } from "@/components/site-footer";
-import { useState } from "react";
+import { useState, type FormEvent } from "react";
+import { useSearchParams } from "react-router-dom";
+import { ArrowUpRight, Mail, Copy, Check } from "lucide-react";
+import { Page, PageHeading } from "@/design/components";
+import { useLocale } from "@/design/locale";
+import { SITE, SERVICES } from "@/design/site";
 
-const Contact = () => {
-  const [submitted, setSubmitted] = useState(false);
+export default function Contact() {
+  const { t, locale } = useLocale();
+  const [params] = useSearchParams();
+  const reference = (params.get("reference") || "").slice(0,140);
+  const requested = params.get("service") || "";
+  const [service, setService] = useState(SERVICES.some(s => s.id===requested) ? requested : "");
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+  const [phone, setPhone] = useState("");
+  const [location, setLocation] = useState("");
+  const [message, setMessage] = useState("");
+  const [draft, setDraft] = useState("");
+  const [copied, setCopied] = useState(false);
+  const [copyError, setCopyError] = useState(false);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    setSubmitted(true);
-  };
-
-  return (
-    <div className="min-h-screen bg-black text-white">
-      <SiteNav />
-
-      <div className="pt-32 pb-24">
-        <div className="site-shell grid grid-cols-1 md:grid-cols-[1fr_1.5fr] gap-16 md:gap-24">
-          {/* Left column */}
-          <div>
-            <h1 className="text-4xl md:text-5xl font-bold tracking-tight mb-6">
-              Let's Work Together
-            </h1>
-            <p className="text-[#aaa] text-base leading-relaxed mb-12">
-              We take on architecture, interiors, or both. Tell us a little about the building or the rooms you have in mind and we'll take it from there. Further case studies available on request.
-            </p>
-
-            <div className="border-t border-[#333] pt-8 space-y-4">
-              <div className="text-[#aaa] text-sm">
-                <p>123 Demo Street</p>
-                <p>New York, NY 10001</p>
-              </div>
-              <div className="text-[#aaa] text-sm">
-                <p>(555) 555-5555</p>
-                <p>email@example.com</p>
-              </div>
-            </div>
-          </div>
-
-          {/* Right column — form */}
-          <div>
-            {submitted ? (
-              <div className="flex items-center justify-center h-full">
-                <p className="text-xl text-[#aaa]">Thank you! We'll be in touch soon.</p>
-              </div>
-            ) : (
-              <form onSubmit={handleSubmit} className="space-y-6 max-w-[40rem]">
-                <div className="text-xs text-[#666] uppercase tracking-widest mb-2">Name</div>
-                <div className="grid grid-cols-2 gap-4">
-                  <div>
-                    <label className="text-xs text-[#999] mb-1 block">
-                      First Name <span className="text-[#666]">(required)</span>
-                    </label>
-                    <input
-                      type="text"
-                      required
-                      className="w-full bg-transparent border border-[#333] px-4 py-3 text-white text-sm focus:border-white focus:outline-none transition-colors"
-                    />
-                  </div>
-                  <div>
-                    <label className="text-xs text-[#999] mb-1 block">
-                      Last Name <span className="text-[#666]">(required)</span>
-                    </label>
-                    <input
-                      type="text"
-                      required
-                      className="w-full bg-transparent border border-[#333] px-4 py-3 text-white text-sm focus:border-white focus:outline-none transition-colors"
-                    />
-                  </div>
-                </div>
-
-                <div>
-                  <label className="text-xs text-[#999] mb-1 block">
-                    Email <span className="text-[#666]">(required)</span>
-                  </label>
-                  <input
-                    type="email"
-                    required
-                    className="w-full bg-transparent border border-[#333] px-4 py-3 text-white text-sm focus:border-white focus:outline-none transition-colors"
-                  />
-                </div>
-
-                <div>
-                  <label className="text-xs text-[#999] mb-1 block">
-                    Subject <span className="text-[#666]">(required)</span>
-                  </label>
-                  <input
-                    type="text"
-                    required
-                    className="w-full bg-transparent border border-[#333] px-4 py-3 text-white text-sm focus:border-white focus:outline-none transition-colors"
-                  />
-                </div>
-
-                <div>
-                  <label className="text-xs text-[#999] mb-1 block">
-                    Message <span className="text-[#666]">(required)</span>
-                  </label>
-                  <textarea
-                    required
-                    rows={5}
-                    className="w-full bg-transparent border border-[#333] px-4 py-3 text-white text-sm focus:border-white focus:outline-none transition-colors resize-vertical"
-                  />
-                </div>
-
-                <button
-                  type="submit"
-                  className="bg-white text-black px-8 py-3 text-sm uppercase tracking-widest font-medium hover:bg-[#ddd] transition-colors"
-                >
-                  Submit
-                </button>
-              </form>
-            )}
-          </div>
-        </div>
-      </div>
-
-      <SiteFooter />
-    </div>
-  );
-};
-
-export default Contact;
+    const selected = SERVICES.find(s=>s.id===service);
+    const body = [
+      "ALAZAB Design — Project enquiry",
+      `Name: ${name.trim()}`, `Email: ${email.trim()}`, `Phone: ${phone.trim() || "—"}`, `Location: ${location.trim() || "—"}`,
+      `Service: ${selected?.en || "General enquiry"}`, reference ? `Design reference: ${reference}` : "", "", message.trim(),
+    ].filter((line, i)=>line!==""||i>6).join("\n");
+    setDraft(body); setCopied(false); setCopyError(false);
+    const subject = encodeURIComponent(`ALAZAB Design enquiry — ${selected?.en || "General"}`);
+    window.location.href = `mailto:${SITE.email}?subject=${subject}&body=${encodeURIComponent(body)}`;
+  }
+  async function copyDraft() {
+    try { await navigator.clipboard.writeText(draft); setCopied(true); setCopyError(false); }
+    catch { setCopyError(true); }
+  }
+  return <Page title={t("ابدأ مشروعك","Start a project")}><PageHeading kicker={t("تواصل معنا","Contact")} title={t("أخبرنا عن مشروعك.", "Tell us about your project.")} description={t("شاركنا فكرة المشروع، ونوع التصميم المطلوب، وموقعه، لنتمكن من مناقشة نطاق العمل.", "Tell us about your idea, required design service and location so we can discuss an appropriate scope.")}/>
+    <section className="shell contact-grid section-block no-top"><aside className="contact-aside"><h2>{t("تواصل مع فريق العزب", "Contact ALAZAB")}</h2><a href={`mailto:${SITE.email}`} dir="ltr"><Mail size={21}/> {SITE.email}</a><a href={SITE.corporateUrl} target="_blank" rel="noreferrer">alazab.com <ArrowUpRight size={18}/></a><p>{t("النموذج يجهّز رسالة بريد إلكتروني يمكنك مراجعتها وإرسالها من تطبيق البريد على جهازك. لا يتم إرسال بياناتك إلى قاعدة بيانات من هذه الصفحة.", "The form prepares an email draft for you to review and send from your email application. This page does not submit your information to a database.")}</p></aside>
+      <form className="enquiry-form" onSubmit={handleSubmit}>
+        {reference&&<div className="reference-note">{t("مرجع التصميم", "Design reference")}: <strong dir="ltr">{reference}</strong></div>}
+        <div className="form-row"><label>{t("الاسم الكامل *","Full name *")}<input autoComplete="name" required maxLength={120} value={name} onChange={e=>setName(e.target.value)}/></label><label>{t("البريد الإلكتروني *","Email *")}<input type="email" autoComplete="email" required maxLength={160} value={email} onChange={e=>setEmail(e.target.value)}/></label></div>
+        <div className="form-row"><label>{t("رقم الهاتف","Phone")}<input type="tel" autoComplete="tel" maxLength={35} value={phone} onChange={e=>setPhone(e.target.value)}/></label><label>{t("موقع المشروع","Project location")}<input autoComplete="address-level2" maxLength={160} value={location} onChange={e=>setLocation(e.target.value)}/></label></div>
+        <label>{t("الخدمة المطلوبة *","Required service *")}<select required value={service} onChange={e=>setService(e.target.value)}><option value="">{t("اختر الخدمة","Select a service")}</option>{SERVICES.map(s=><option key={s.id} value={s.id}>{locale==="ar"?s.ar:s.en}</option>)}<option value="general">{t("استفسار عام","General enquiry")}</option></select></label>
+        <label>{t("تفاصيل المشروع *","Project details *")}<textarea required minLength={10} maxLength={1500} rows={6} value={message} onChange={e=>setMessage(e.target.value)} placeholder={t("المساحة، نوع المشروع، والأفكار التي تريد مناقشتها…","Space, project type and ideas you would like to discuss…")}/></label>
+        <button className="btn btn-navy" type="submit">{t("فتح رسالة البريد","Open email draft")}<ArrowUpRight size={19}/></button>
+        {draft&&<div className="draft-result" role="status"><strong>{t("تم تجهيز مسودة الرسالة", "Your draft is ready")}</strong><p>{t("لم تُرسل الرسالة تلقائيًا. راجعها في تطبيق البريد وأرسلها، أو انسخ النص.", "Nothing has been sent automatically. Review and send the draft in your email app, or copy the text.")}</p><button type="button" className="text-link" onClick={copyDraft}>{copied?<Check size={17}/>:<Copy size={17}/>} {copied?t("تم النسخ","Copied"):t("نسخ الرسالة","Copy message")}</button>{copyError&&<textarea readOnly value={draft} aria-label={t("مسودة الرسالة للنسخ","Email draft to copy")}/>}</div>}
+      </form>
+    </section>
+  </Page>;
+}

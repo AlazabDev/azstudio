@@ -1,97 +1,38 @@
-import { ArrowUpRight } from "lucide-react";
 import { Link } from "react-router-dom";
-import { Hero } from "@/components/hero";
-import { CardGrid } from "@/components/card-grid";
-import { SiteNav } from "@/components/site-nav";
-import { imageAt, projects } from "@/data/projects";
-import { SiteFooter } from "@/components/site-footer";
-import { cloudinaryImage } from "@/lib/cloudinary";
+import { ArrowUpRight, Building2, Sofa, Store, Box, Ruler, Layers3 } from "lucide-react";
+import { Page, CoverImage, CallToAction } from "@/design/components";
+import { useLocale } from "@/design/locale";
+import { SERVICES } from "@/design/site";
+import { featuredNames, localByName } from "@/design/local-designs";
 
-const featuredFinishes = [
-  {
-    name: "Alcazar Beige",
-    image: "https://res.cloudinary.com/dxtrf2azn/image/upload/v1797581395/alcazar-beige_yelbyn.jpg",
-  },
-  {
-    name: "Amazonia Techlam",
-    image: "https://res.cloudinary.com/dxtrf2azn/image/upload/v1797581381/amazonia-techlam-1_be7rjf.jpg",
-  },
-  {
-    name: "Calacatta White",
-    image: "https://res.cloudinary.com/dxtrf2azn/image/upload/v1797581405/calacatta-white-web-1_kbglom.jpg",
-  },
-  {
-    name: "Natural Wood",
-    image: "https://res.cloudinary.com/dxtrf2azn/image/upload/v1774578227/azw-101_gumcg3.jpg",
-  },
+const icons = [Building2, Sofa, Store, Box, Ruler, Layers3];
+const featuredMaterials = [
+  { id:"f368480d8b671a6025c2874e8d0bc18e", name:"Alcazar Beige", url:"https://res.cloudinary.com/dxtrf2azn/image/upload/v1797581395/alcazar-beige_yelbyn.jpg" },
+  { id:"fea4f53eda03a84462cd4e4537987b87", name:"AZW 101", url:"https://res.cloudinary.com/dxtrf2azn/image/upload/v1774578227/azw-101_gumcg3.jpg" },
 ];
 
-const Index = () => {
-  return (
-    <div className="min-h-screen bg-background">
-      <SiteNav />
-      <Hero
-        videoSrc="https://videos.pexels.com/video-files/32348751/13800839_1920_1080_30fps.mp4"
-        posterSrc={imageAt(projects[0].image, 2400)}
-        headlineTop="Where the"
-        headlineMasked="light falls"
-      />
-
-      <main>
-        <CardGrid cards={projects} />
-
-        <section className="border-t border-[#333] bg-black text-white">
-          <div className="site-shell grid gap-12 py-20 lg:grid-cols-[0.85fr_1.15fr] lg:items-center lg:gap-24 lg:py-28">
-            <div>
-              <p className="mb-4 text-xs uppercase tracking-[0.22em] text-[#777]">
-                The ALAZAB Collection
-              </p>
-              <h2 className="max-w-xl text-3xl font-bold leading-tight tracking-tight md:text-5xl">
-                Materials and ideas, all in one place.
-              </h2>
-              <p className="mt-6 max-w-lg text-base leading-relaxed text-[#999]">
-                Browse marble, wood finishes, modern design studies and project
-                references from our complete visual library.
-              </p>
-              <Link
-                to="/library"
-                className="mt-8 inline-flex min-h-12 items-center gap-3 border border-white px-6 text-xs uppercase tracking-[0.18em] transition-colors hover:bg-white hover:text-black"
-              >
-                Explore visual library
-                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-              </Link>
-            </div>
-
-            <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-2 xl:grid-cols-4">
-              {featuredFinishes.map((finish) => (
-                <Link
-                  key={finish.name}
-                  to="/library?category=marble"
-                  className="group focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-4 focus-visible:ring-offset-black"
-                  aria-label={`Explore finishes like ${finish.name}`}
-                >
-                  <div className="aspect-[3/4] overflow-hidden bg-[#151515]">
-                    <img
-                      src={cloudinaryImage(finish.image, 500, 667)}
-                      alt={finish.name}
-                      loading="lazy"
-                      decoding="async"
-                      className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105 motion-reduce:transition-none"
-                    />
-                  </div>
-                  <p className="mt-3 text-xs text-[#888] transition-colors group-hover:text-white">
-                    {finish.name}
-                  </p>
-                </Link>
-              ))}
-            </div>
-          </div>
-        </section>
-      </main>
-
-      <SiteFooter />
-    </div>
-  );
-};
-
-export default Index;
+export default function Index() {
+  const { t, locale } = useLocale();
+  return <Page title={t("الرئيسية", "Architecture & Interior Design")}>
+    <section className="home-hero shell">
+      <div className="hero-copy">
+        <span className="eyebrow">{t("العزب للتصميم المعماري والداخلي", "ALAZAB · Architecture & interiors")}</span>
+        <h1>{t("نصمّم المساحات.", "Spaces designed")}<br/><em>{t("نصنع الفارق.", "around you.")}</em></h1>
+        <p>{t("من الفكرة الأولى إلى أدق التفاصيل؛ تصميم معماري وداخلي يوازن بين الجمال والوظيفة وقابلية التنفيذ.", "From the first sketch to the smallest detail, architecture and interiors that balance aesthetics, function and buildability.")}</p>
+        <div className="hero-actions"><Link className="btn btn-navy" to="/gallery">{t("استكشف التصميمات", "Explore designs")}<ArrowUpRight size={19}/></Link><Link className="text-link" to="/contact">{t("ابدأ مشروعك", "Start your project")}<ArrowUpRight size={18}/></Link></div>
+      </div>
+      <div className="hero-visual"><img src="/hero-poster.jpg" alt={t("تفاصيل معمارية معاصرة", "Contemporary architectural forms")} fetchPriority="high"/><div className="hero-caption"><span>{t("مرجع معماري", "Architectural reference")}</span></div></div>
+    </section>
+    <section className="shell section-block">
+      <div className="section-heading"><div><p className="eyebrow">{t("مكتبة التصميم", "Design library")}</p><h2>{t("أفكار ملهمة لمساحاتك", "Ideas for your space")}</h2></div><Link to="/gallery?collection=designs" className="text-link">{t("كل التصميمات", "View all designs")}<ArrowUpRight size={19}/></Link></div>
+      <div className="feature-grid">{featuredNames.map((name, index) => <Link key={name} to={`/project/${name}`} className="feature-card">
+        <CoverImage src={localByName.get(name)!} alt={t("تصميم داخلي", "Interior design concept")} eager={index < 3}/>
+        <div><span>{t("تصميم داخلي", "Interior concept")}</span><ArrowUpRight size={19}/></div>
+      </Link>)}</div>
+    </section>
+    <section className="services-band"><div className="shell section-block"><div className="section-heading"><div><p className="eyebrow">{t("خدماتنا", "Our services")}</p><h2>{t("رؤية متكاملة للتصميم", "An integrated approach")}</h2></div><Link to="/services" className="text-link">{t("جميع الخدمات", "All services")}<ArrowUpRight size={18}/></Link></div>
+    <div className="services-grid">{SERVICES.map((s, i) => { const Icon = icons[i]; return <Link to={`/contact?service=${s.id}`} className="service-card" key={s.id}><Icon size={30}/><h3>{locale === "ar" ? s.ar : s.en}</h3><p>{locale === "ar" ? s.arDesc : s.enDesc}</p><ArrowUpRight className="service-arrow" size={19}/></Link>; })}</div></div></section>
+    <section className="shell section-block library-banner"><div><p className="eyebrow">{t("المواد والتفاصيل", "Material & detail")}</p><h2>{t("الخامات جزء من الفكرة.", "Materials are part of the idea.")}</h2><p>{t("تصفّح مكتبة الخامات ونماذج التصميم لاستكشاف الخيارات التي يمكن دراستها لمشروعك.", "Explore the material and model libraries to discover options for your design brief.")}</p><Link className="btn btn-navy" to="/gallery?collection=materials">{t("استكشف الخامات", "Explore materials")}<ArrowUpRight size={18}/></Link></div><div className="material-preview">{featuredMaterials.map(material=><Link key={material.id} className="material-sample" to={`/project/${material.id}`}><CoverImage src={material.url.replace("/image/upload/","/image/upload/f_auto,q_auto,c_limit,w_600/")} fallback={material.url} alt={material.name}/><div>{material.name}<ArrowUpRight size={18}/></div></Link>)}</div></section>
+    <CallToAction/>
+  </Page>;
+}
