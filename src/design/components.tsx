@@ -25,7 +25,7 @@ export function Header() {
     return () => window.removeEventListener("keydown", handle);
   }, [open]);
   const links = [
-    ["/", t("الرئيسية", "Home")], ["/gallery", t("معرض التصميمات", "Gallery")], ["/services", t("خدماتنا", "Services")],
+    ["/", t("الرئيسية", "Home")], ["/work", t("أعمالنا", "Work")], ["/gallery", t("المكتبة", "Library")], ["/services", t("خدماتنا", "Services")],
     ["/about", t("عن العزب", "About")], ["/our-team", t("الفريق", "Team")],
   ];
   const menu = links.map(([url, label]) => <NavLink key={url} to={url} end={url === "/"} className={({isActive}) => isActive ? "nav-link active" : "nav-link"}>{label}</NavLink>);
@@ -48,7 +48,7 @@ export function Footer() {
   return <footer className="footer">
     <div className="shell footer-main">
       <div><Link to="/" className="footer-brand"><img src="/w.png" alt="ALAZAB" width="180" height="90"/></Link><p>{t("التصميم المعماري والداخلي — من الفكرة إلى التفاصيل.", "Architecture and interior design — from concept to detail.")}</p></div>
-      <div><h3>{t("استكشف", "Explore")}</h3><Link to="/gallery">{t("المعرض", "Gallery")}</Link><Link to="/services">{t("الخدمات", "Services")}</Link><Link to="/our-team">{t("فريق التصميم", "Design team")}</Link></div>
+      <div><h3>{t("استكشف", "Explore")}</h3><Link to="/work">{t("معرض الأعمال", "Selected work")}</Link><Link to="/gallery">{t("المكتبة", "Library")}</Link><Link to="/services">{t("الخدمات", "Services")}</Link><Link to="/our-team">{t("فريق التصميم", "Design team")}</Link></div>
       <div><h3>{t("تواصل معنا", "Contact")}</h3><a href={`mailto:${SITE.email}`} dir="ltr"><Mail size={17}/>{SITE.email}</a><Link to="/contact">{t("طلب تصميم", "Design enquiry")}</Link><a href={SITE.corporateUrl} target="_blank" rel="noreferrer">alazab.com <ArrowUpRight size={15}/></a></div>
     </div>
     <div className="shell footer-bottom"><span>© {new Date().getFullYear()} ALAZAB Design</span><Link to="/privacy">{t("الخصوصية", "Privacy")}</Link></div>

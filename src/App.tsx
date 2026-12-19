@@ -10,6 +10,8 @@ import Contact from "./pages/Contact";
 import Privacy from "./pages/Privacy";
 import NotFound from "./pages/NotFound";
 const Gallery = lazy(() => import("./pages/Gallery"));
+const Work = lazy(() => import("./pages/Work"));
+const WorkDetail = lazy(() => import("./pages/WorkDetail"));
 const Project = lazy(() => import("./pages/Project"));
 function Loading() { const { t } = useLocale(); return <div role="status" className="route-loading">{t("جارٍ التحميل…", "Loading…")}</div>; }
 function LibraryRedirect() {
@@ -21,6 +23,9 @@ function LibraryRedirect() {
 export default function App() {
   return <LocaleProvider><BrowserRouter><ScrollToTop/><Suspense fallback={<Loading/>}><Routes>
     <Route path="/" element={<Index/>}/>
+    <Route path="/work" element={<Work/>}/>
+    <Route path="/work/:slug" element={<WorkDetail/>}/>
+    <Route path="/portfolio" element={<Navigate to="/work" replace/>}/>
     <Route path="/gallery" element={<Gallery/>}/>
     <Route path="/library" element={<LibraryRedirect/>}/>
     <Route path="/designs" element={<Navigate to="/gallery?collection=designs" replace/>}/>
