@@ -1,5 +1,5 @@
 import { lazy, Suspense } from "react";
-import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
+import { BrowserRouter, Routes, Route, Navigate, useSearchParams } from "react-router-dom";
 import { LocaleProvider, useLocale } from "@/design/locale";
 import { ScrollToTop } from "@/components/scroll-to-top";
 import Index from "./pages/Index";
@@ -12,10 +12,17 @@ import NotFound from "./pages/NotFound";
 const Gallery = lazy(() => import("./pages/Gallery"));
 const Project = lazy(() => import("./pages/Project"));
 function Loading() { const { t } = useLocale(); return <div role="status" className="route-loading">{t("جارٍ التحميل…", "Loading…")}</div>; }
+function LibraryRedirect() {
+  const [params] = useSearchParams();
+  const category = params.get("category") ?? "";
+  const target = category === "wood" || category === "marble" ? `materials&group=${category}` : category === "projects" || category === "retail" ? category : "designs";
+  return <Navigate replace to={`/gallery?collection=${target}`}/>;
+}
 export default function App() {
   return <LocaleProvider><BrowserRouter><ScrollToTop/><Suspense fallback={<Loading/>}><Routes>
     <Route path="/" element={<Index/>}/>
     <Route path="/gallery" element={<Gallery/>}/>
+    <Route path="/library" element={<LibraryRedirect/>}/>
     <Route path="/designs" element={<Navigate to="/gallery?collection=designs" replace/>}/>
     <Route path="/materials" element={<Navigate to="/gallery?collection=materials" replace/>}/>
     <Route path="/models" element={<Navigate to="/gallery?collection=models" replace/>}/>

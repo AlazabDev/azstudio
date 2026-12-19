@@ -6,7 +6,7 @@ export function SiteFooter() {
     <footer className="border-t border-[#222] bg-black text-white">
       <div className="site-shell py-12">
         <Link to="/" className="text-lg font-bold tracking-tight hover:opacity-80 transition-opacity">
-          Studio
+          ALAZAB ART
         </Link>
         <nav aria-label="Footer" className="mt-8 flex flex-col gap-1 sm:flex-row sm:gap-8">
           {NAV_LINKS.map((link) => (
@@ -20,7 +20,7 @@ export function SiteFooter() {
           ))}
         </nav>
         <p className="mt-8 text-sm text-[#666]">
-          © {new Date().getFullYear()} Studio
+          © {new Date().getFullYear()} ALAZAB ART
         </p>
       </div>
     </footer>

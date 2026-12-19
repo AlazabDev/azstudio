@@ -67,3 +67,7 @@ No production server, DNS, database, or existing account connection is modified.
 - No uncaught browser JavaScript errors during these tested journeys.
 - Actual CDN delivery for every remote asset and actual email transmission
   are not asserted by this local test.
+
+Concurrent main-branch asset-library work was reconciled into this branch.
+The /library legacy route redirects to the corresponding gallery collection;
+material subcollections support filtering and image detail pages support zoom.

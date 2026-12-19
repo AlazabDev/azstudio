@@ -1,6 +1,6 @@
 import { useRef, useEffect, useCallback } from "react";
 import { Link } from "react-router-dom";
-import { maskImage } from "@/data/projects";
+import { imageAt, maskImage } from "@/data/projects";
 
 interface CardData {
   id: string;
@@ -161,7 +161,7 @@ export function Card({ card }: { card: CardData }) {
         {/* Background image */}
         <div
           className="card-image"
-          style={{ backgroundImage: `url(${card.image})` }}
+          style={{ backgroundImage: `url(${imageAt(card.image, 1200)})` }}
         />
       </Link>
     </div>

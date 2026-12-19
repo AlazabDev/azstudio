@@ -12,7 +12,7 @@ const groupLabel = (group: string, ar: boolean) => ({
   "spamakers": "Spa Makers", "abuauf": "Abu Auf", "shelves": ar ? "وحدات عرض" : "Display shelving",
   "materials": ar ? "خامات" : "Materials", "wood-a": ar ? "خشب · مجموعة A" : "Wood · A",
   "wood-s": ar ? "خشب · مجموعة S" : "Wood · S", "marble": ar ? "رخام" : "Marble",
-  "marble-a": ar ? "رخام · مجموعة A" : "Marble · A",
+  "marble-a": ar ? "رخام · مجموعة A" : "Marble · A", "wood": ar ? "كل الأخشاب" : "All wood",
 }[group] ?? group);
 function AssetCard({ asset }: { asset: CatalogItem }) {
   const { t, locale } = useLocale();
@@ -29,8 +29,12 @@ export default function Gallery() {
   const selected = collections.some(c => c.id === params.get("collection")) ? params.get("collection") as Collection : "designs";
   const q = params.get("q") ?? "";
   const group = params.get("group") ?? "";
-  const groups = useMemo(() => Array.from(new Set(catalog.filter(a => a.collection === selected).map(a => a.group))).sort(), [selected]);
-  const filtered = useMemo(() => catalog.filter(a => a.collection === selected && (!group || a.group === group) && (!q.trim() || `${a.title} ${a.name} ${a.group}`.toLowerCase().includes(q.trim().toLowerCase()))), [selected, q, group]);
+  const groups = useMemo(() => {
+    const values = new Set(catalog.filter(a => a.collection === selected).map(a => a.group));
+    if (selected === "materials" && [...values].some(g=>g.startsWith("wood-"))) values.add("wood");
+    return [...values].sort();
+  }, [selected]);
+  const filtered = useMemo(() => catalog.filter(a => a.collection === selected && (!group || a.group === group || a.group.startsWith(group + "-")) && (!q.trim() || `${a.title} ${a.name} ${a.group}`.toLowerCase().includes(q.trim().toLowerCase()))), [selected, q, group]);
   const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
   const parsedPage = Number(params.get("page") ?? 1);
   const page = Number.isInteger(parsedPage) ? Math.max(1, Math.min(totalPages, parsedPage)) : 1;

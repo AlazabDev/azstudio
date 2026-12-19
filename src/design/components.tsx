@@ -5,10 +5,11 @@ import { useLocale } from "./locale";
 import { SITE } from "./site";
 
 export function CoverImage({ src, fallback, alt, className = "", eager = false }: { src: string; fallback?: string; alt: string; className?: string; eager?: boolean }) {
+  const { t } = useLocale();
   const [current, setCurrent] = useState(src);
   const [failed, setFailed] = useState(false);
   useEffect(() => { setCurrent(src); setFailed(false); }, [src]);
-  return failed ? <div className={`unavailable-image ${className}`} role="img" aria-label={alt}>ALAZAB</div> :
+  return failed ? <div className={`unavailable-image ${className}`} role="img" aria-label={alt}>{t("الصورة غير متاحة", "Image unavailable")}</div> :
     <img src={current} alt={alt} className={className} loading={eager ? "eager" : "lazy"} decoding="async" onError={() => fallback && current !== fallback ? setCurrent(fallback) : setFailed(true)} />;
 }
 

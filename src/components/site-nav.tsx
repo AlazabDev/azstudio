@@ -6,6 +6,7 @@ import { Sheet, SheetClose, SheetOverlay, SheetPortal, SheetTitle, SheetTrigger 
 
 const links = [
   { to: "/", label: "Work" },
+  { to: "/library", label: "Library" },
   { to: "/about", label: "About" },
   { to: "/our-team", label: "Our Team" },
   { to: "/contact", label: "Contact" },
