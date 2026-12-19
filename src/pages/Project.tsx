@@ -22,10 +22,6 @@ const Project = () => {
     );
   }
 
-  // Wrap around, so the first and last projects still have two neighbors —
-  // an empty slot in a 50%-wide grid is half a row of black. Below 3
-  // projects the strip renders nothing: wrap-around cannot produce two
-  // distinct neighbors, and one "more project" is not a browsing offer.
   const count = projects.length;
   const neighbors =
     count >= 3
@@ -37,7 +33,6 @@ const Project = () => {
     <div className="min-h-screen bg-black text-white">
       <SiteNav />
 
-      {/* Hero image — full-bleed, so it needs a much wider source than a card */}
       <div className="w-full aspect-[16/9] max-h-[70vh] overflow-hidden bg-[#111]">
         <img
           src={imageAt(project.image, 2400)}
@@ -46,61 +41,81 @@ const Project = () => {
         />
       </div>
 
-      {/* Details — left edge lines up with the nav and the other pages */}
-      <div className="site-shell py-16">
-        <div className="max-w-3xl">
-          <nav aria-label="Breadcrumb" className="mb-6">
-            <ol className="flex items-center gap-2 text-sm">
-              <li>
-                <Link
-                  to="/"
-                  className="inline-flex h-11 items-center text-[#666] transition-colors hover:text-white"
-                >
-                  Work
-                </Link>
-              </li>
-              <li aria-hidden className="text-[#444]">
-                /
-              </li>
-              <li className="text-[#aaa]" aria-current="page">
-                {title}
-              </li>
-            </ol>
-          </nav>
+      <main>
+        <div className="site-shell py-16">
+          <div className="max-w-3xl">
+            <nav aria-label="Breadcrumb" className="mb-6">
+              <ol className="flex items-center gap-2 text-sm">
+                <li>
+                  <Link
+                    to="/"
+                    className="inline-flex h-11 items-center text-[#666] transition-colors hover:text-white"
+                  >
+                    Work
+                  </Link>
+                </li>
+                <li aria-hidden className="text-[#444]">/</li>
+                <li className="text-[#aaa]" aria-current="page">{title}</li>
+              </ol>
+            </nav>
 
-          <h1 className="text-4xl md:text-5xl font-bold tracking-tight mb-8">
-            {title}
-          </h1>
+            <h1 className="text-4xl md:text-5xl font-bold tracking-tight mb-8">
+              {title}
+            </h1>
 
-          {/* dt/dd have to sit inside a dl to be valid HTML */}
-          <dl className="flex gap-12 mb-12 text-sm border-b border-[#333] pb-8">
-            <div>
-              <dt className="text-[#666] uppercase tracking-widest text-xs mb-1">Year</dt>
-              <dd className="text-white">{project.year}</dd>
-            </div>
-            <div>
-              <dt className="text-[#666] uppercase tracking-widest text-xs mb-1">Location</dt>
-              <dd className="text-white">{project.location}</dd>
-            </div>
-          </dl>
+            <dl className="flex flex-wrap gap-x-12 gap-y-6 mb-12 text-sm border-b border-[#333] pb-8">
+              <div>
+                <dt className="text-[#666] uppercase tracking-widest text-xs mb-1">Collection</dt>
+                <dd className="text-white">{project.discipline}</dd>
+              </div>
+              <div>
+                <dt className="text-[#666] uppercase tracking-widest text-xs mb-1">Service</dt>
+                <dd className="text-white">{project.service}</dd>
+              </div>
+            </dl>
 
-          <p className="text-[#aaa] text-lg leading-relaxed">
-            {project.description}
-          </p>
-        </div>
-      </div>
-
-      {/* More Projects — the real CardGrid component, not a copy of its DOM:
-          it brings the touch-device CardManager, without which card photos
-          never activate on phones (they idle at opacity 0). */}
-      {neighbors.length > 0 && (
-        <div className="border-t border-[#333]">
-          <div className="site-shell py-10">
-            <h2 className="text-xs text-[#666] uppercase tracking-widest mb-6">More Projects</h2>
+            <p className="text-[#aaa] text-lg leading-relaxed">
+              {project.description}
+            </p>
           </div>
-          <CardGrid cards={neighbors} />
         </div>
-      )}
+
+        <section aria-labelledby="project-gallery" className="site-shell pb-20">
+          <div className="mb-8 flex items-end justify-between border-t border-[#333] pt-8">
+            <h2 id="project-gallery" className="text-2xl font-semibold tracking-tight">
+              Project Gallery
+            </h2>
+            <p className="text-xs uppercase tracking-widest text-[#666]">
+              {project.gallery.length} views
+            </p>
+          </div>
+          <div className="grid gap-3 sm:grid-cols-2">
+            {project.gallery.map((image, galleryIndex) => (
+              <div
+                key={image}
+                className={`overflow-hidden bg-[#111] ${galleryIndex === 0 ? "sm:col-span-2 aspect-[16/9]" : "aspect-[4/3]"}`}
+              >
+                <img
+                  src={imageAt(image, galleryIndex === 0 ? 2000 : 1200)}
+                  alt={`${title} — view ${galleryIndex + 1}`}
+                  loading={galleryIndex === 0 ? "eager" : "lazy"}
+                  decoding="async"
+                  className="h-full w-full object-cover transition-transform duration-700 hover:scale-[1.02] motion-reduce:transition-none"
+                />
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {neighbors.length > 0 && (
+          <div className="border-t border-[#333]">
+            <div className="site-shell py-10">
+              <h2 className="text-xs text-[#666] uppercase tracking-widest mb-6">More Projects</h2>
+            </div>
+            <CardGrid cards={neighbors} />
+          </div>
+        )}
+      </main>
 
       <SiteFooter />
     </div>

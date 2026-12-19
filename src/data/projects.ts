@@ -1,125 +1,106 @@
+import { cloudinaryImage, cloudinaryMask, isCloudinaryImage } from "@/lib/cloudinary";
+
 export interface Project {
   id: string;
   titleTop: string;
   titleMasked: string;
   image: string;
-  year: string;
-  location: string;
+  discipline: string;
+  service: string;
   description: string;
+  gallery: string[];
 }
 
-/**
- * Re-requests an Unsplash image at a different width. Card thumbnails and the
- * full-bleed project hero need very different sizes on a retina screen.
- */
+/** Card thumbnails and full-bleed project heroes need different image sizes. */
 export const imageAt = (url: string, width: number): string =>
-  url.replace(/w=\d+/, `w=${width}`);
+  isCloudinaryImage(url)
+    ? cloudinaryImage(url, width)
+    : url.replace(/w=\d+/, `w=${width}`);
 
-/**
- * The version of a photo used inside the card headline letters: blurred, lifted
- * and a little more saturated, so the letters read as a bright glow rather than
- * a tiny photo. The video mask this replaced did the same thing on a canvas
- * (`blur(10px) saturate(140%) brightness(250%)`), but a CSS filter would soften
- * the letter edges too — Unsplash's CDN bakes it into the file instead.
- *
- * Lifting the darks matters most: the cards are black, so any part of a letter
- * that stays near-black breaks the word up.
- *
- * It is requested small on purpose. Blurred pixels carry almost no detail, so
- * 600px costs a third of the crisp version.
- */
+/** A soft, lifted version of the project photo for the masked card headline. */
 export const maskImage = (url: string): string =>
-  `${imageAt(url, 600)}&blur=60&bri=25&sat=30`;
+  isCloudinaryImage(url)
+    ? cloudinaryMask(url)
+    : `${imageAt(url, 600)}&blur=60&bri=25&sat=30`;
 
 export const projects: Project[] = [
   {
-    id: "courtyard-house",
-    titleTop: "Light &\nVolume",
-    titleMasked: "Courtyard\nHouse.",
-    image: "https://images.unsplash.com/photo-1479839672679-a46483c0e7c8?w=1600&q=80",
-    year: "2024",
-    location: "Mexico City",
+    id: "abu-auf-retail",
+    titleTop: "Retail\nExperience",
+    titleMasked: "Abu Auf\nRetail.",
+    image: "https://res.cloudinary.com/dxtrf2azn/image/upload/v1780885292/abuauf-018_tsqxlo.jpg",
+    discipline: "Retail Design",
+    service: "Interior Design & Fit-out",
     description:
-      "A family house built around a planted courtyard, so every room borrows daylight from two sides. We designed the structure and the interiors together — pale plaster, oak joinery and a kitchen that opens straight onto the garden.",
+      "A warm retail environment shaped by illuminated shelving, natural timber tones and clear circulation. Display, storage and customer movement are brought together in one consistent visual language, from the central islands to the smallest product shelf.",
+    gallery: [
+      "https://res.cloudinary.com/dxtrf2azn/image/upload/v1780885292/abuauf-018_tsqxlo.jpg",
+      "https://res.cloudinary.com/dxtrf2azn/image/upload/v1780884754/abuauf-002_wuo7og.jpg",
+      "https://res.cloudinary.com/dxtrf2azn/image/upload/v1780885297/abuauf-003_zulxfh.jpg",
+      "https://res.cloudinary.com/dxtrf2azn/image/upload/v1780885960/abuauf-013_tp9k8h.jpg",
+      "https://res.cloudinary.com/dxtrf2azn/image/upload/v1780885350/abuauf-020_plxqa1.jpg",
+      "https://res.cloudinary.com/dxtrf2azn/image/upload/v1780885182/abuauf-028_bgngxg.jpg",
+      "https://res.cloudinary.com/dxtrf2azn/image/upload/v1780885200/abuauf-033_x6sr0v.jpg",
+      "https://res.cloudinary.com/dxtrf2azn/image/upload/v1780885891/abuauf-041_jwymvu.jpg",
+    ],
   },
   {
-    id: "meridian-tower",
-    titleTop: "Vertical\nWorkplace",
-    titleMasked: "Meridian\nTower.",
-    image: "https://images.unsplash.com/photo-1486325212027-8081e485255e?w=1600&q=80",
-    year: "2023",
-    location: "London",
+    id: "bespoke-wardrobes",
+    titleTop: "Made to\nMeasure",
+    titleMasked: "Bespoke\nWardrobes.",
+    image: "https://res.cloudinary.com/dxtrf2azn/image/upload/v1796056490/spamakers-0008_vuhoa0.jpg",
+    discipline: "Custom Furniture",
+    service: "Design & Manufacturing",
     description:
-      "Twenty-two floors of offices above a public arcade. Our interiors brief covered the lobby, the shared floors and the roof terrace: warm stone underfoot, acoustic felt overhead, and daylight pulled deep into the plan.",
+      "Wardrobes composed around the room rather than placed inside it. Full-height doors, considered internal storage and a restrained mix of glass, timber and metal give each composition a practical rhythm and a quiet architectural presence.",
+    gallery: [
+      "https://res.cloudinary.com/dxtrf2azn/image/upload/v1796056490/spamakers-0008_vuhoa0.jpg",
+      "https://res.cloudinary.com/dxtrf2azn/image/upload/v1796056471/spamakers-0010_tojsem.jpg",
+      "https://res.cloudinary.com/dxtrf2azn/image/upload/v1796056487/spamakers-0011_rurhp9.jpg",
+      "https://res.cloudinary.com/dxtrf2azn/image/upload/v1796056483/spamakers-0016_utotwt.jpg",
+      "https://res.cloudinary.com/dxtrf2azn/image/upload/v1796056474/spamakers-0017_ockkdd.jpg",
+      "https://res.cloudinary.com/dxtrf2azn/image/upload/v1796056475/spamakers-0018_qrscvh.jpg",
+      "https://res.cloudinary.com/dxtrf2azn/image/upload/v1796056484/spamakers-0024_snpe1t.jpg",
+      "https://res.cloudinary.com/dxtrf2azn/image/upload/v1796056480/spamakers-0004_geoavk.jpg",
+    ],
   },
   {
-    id: "casa-ferrer",
-    titleTop: "Restored\nFaçade",
-    titleMasked: "Casa\nFerrer.",
-    image: "https://images.unsplash.com/photo-1511818966892-d7d671e672a2?w=1600&q=80",
-    year: "2023",
-    location: "Barcelona",
+    id: "workplace-interiors",
+    titleTop: "Light-filled\nWorkspace",
+    titleMasked: "Office\nInteriors.",
+    image: "https://res.cloudinary.com/dxtrf2azn/image/upload/v1796061570/projects-0146_pv112p.jpg",
+    discipline: "Workplace",
+    service: "Interior Design",
     description:
-      "A listed apartment building brought back into use. We repaired the ornamental façade, then reworked the interiors behind it into eight flats — original tilework kept, services and insulation quietly rebuilt.",
+      "An open workplace arranged around daylight, long shared surfaces and uncluttered views. Pale finishes and warm timber soften the working environment, while integrated storage keeps the perimeter calm and the plan flexible.",
+    gallery: [
+      "https://res.cloudinary.com/dxtrf2azn/image/upload/v1796061570/projects-0146_pv112p.jpg",
+      "https://res.cloudinary.com/dxtrf2azn/image/upload/v1796061557/projects-0143_hqqf7k.jpg",
+      "https://res.cloudinary.com/dxtrf2azn/image/upload/v1796061560/projects-0144_hddsqo.jpg",
+      "https://res.cloudinary.com/dxtrf2azn/image/upload/v1796061574/projects-0147_si6kss.jpg",
+      "https://res.cloudinary.com/dxtrf2azn/image/upload/v1796061572/projects-0148_bzca5n.jpg",
+      "https://res.cloudinary.com/dxtrf2azn/image/upload/v1796061576/projects-0149_wucomk.jpg",
+      "https://res.cloudinary.com/dxtrf2azn/image/upload/v1796061578/projects-0150_f66a83.jpg",
+      "https://res.cloudinary.com/dxtrf2azn/image/upload/v1796061578/projects-0151_m5mhu3.jpg",
+    ],
   },
   {
-    id: "hollis-street",
-    titleTop: "Diagrid\nOffice",
-    titleMasked: "Hollis\nStreet.",
-    image: "https://images.unsplash.com/photo-1518005020951-eccb494ad742?w=1600&q=80",
-    year: "2024",
-    location: "New York",
+    id: "storage-systems",
+    titleTop: "Industrial\nStorage",
+    titleMasked: "Shelving\nSystems.",
+    image: "https://res.cloudinary.com/dxtrf2azn/image/upload/v1780888324/shelves-008_nwlywt.jpg",
+    discipline: "Storage Solutions",
+    service: "Supply & Installation",
     description:
-      "A new office block set on the retained base of a 1920s warehouse. The diagrid frame carries the loads at the perimeter, which left the interiors column-free and let us plan the floors around light rather than structure.",
-  },
-  {
-    id: "glasshouse-pavilion",
-    titleTop: "Curved\nGlazing",
-    titleMasked: "Glasshouse\nPavilion.",
-    image: "https://images.unsplash.com/photo-1488972685288-c3fd157d7c7a?w=1600&q=80",
-    year: "2022",
-    location: "Paris",
-    description:
-      "An events pavilion in a public park, wrapped in curved glazing on a timber frame. Inside, a single room that can be split three ways, with movable oak screens and lighting designed for both daylight and evening use.",
-  },
-  {
-    id: "garden-rooms",
-    titleTop: "Three\nBiomes",
-    titleMasked: "Garden\nRooms.",
-    image: "https://images.unsplash.com/photo-1487958449943-2429e8be8625?w=1600&q=80",
-    year: "2023",
-    location: "Cornwall",
-    description:
-      "Three linked glasshouses for a botanical trust, set into a disused clay pit. Lightweight cushions span the roofs; the interiors are planted rooms, with cast-concrete paths and benches we detailed on site.",
-  },
-  {
-    id: "fenchurch-lofts",
-    titleTop: "Double\nHeight",
-    titleMasked: "Fenchurch\nLofts.",
-    image: "https://images.unsplash.com/photo-1494526585095-c41746248156?w=1600&q=80",
-    year: "2024",
-    location: "London",
-    description:
-      "Fourteen apartments in the upper floors of a 1980s office tower. The plan widens as it rises, so we gave the top three homes double-height living rooms and interiors finished in lime plaster and blackened steel.",
-  },
-  {
-    id: "the-helix-stair",
-    titleTop: "154\nFlights",
-    titleMasked: "The Helix\nStair.",
-    image: "https://images.unsplash.com/photo-1496568816309-51d7c20e3b21?w=1600&q=80",
-    year: "2022",
-    location: "New York",
-    description:
-      "A public stair and viewing structure at the centre of a new square. Copper-clad steel, 154 flights, and handrails prototyped at full size in the workshop before anything was cut.",
-  },
-  {
-    id: "arts-quarter",
-    titleTop: "Concrete\nShells",
-    titleMasked: "Arts\nQuarter.",
-    image: "https://images.unsplash.com/photo-1431576901776-e539bd916ba2?w=1600&q=80",
-    year: "2023",
-    location: "Valencia",
-    description:
-      "A concert hall and gallery sharing one roof of thin concrete shells. We led the architecture and the interior fit-out: mosaic-lined foyers, a 900-seat auditorium, and back-of-house planned around a single service spine.",
+      "High-capacity shelving planned for order, access and durability. The collection moves from warehouse-scale racking to adaptable wall systems, using a clear structural grid to make demanding storage feel straightforward.",
+    gallery: [
+      "https://res.cloudinary.com/dxtrf2azn/image/upload/v1780888324/shelves-008_nwlywt.jpg",
+      "https://res.cloudinary.com/dxtrf2azn/image/upload/v1780888275/shelves-002_qzwprd.jpg",
+      "https://res.cloudinary.com/dxtrf2azn/image/upload/v1780888281/shelves-003_pp6wtt.jpg",
+      "https://res.cloudinary.com/dxtrf2azn/image/upload/v1780888488/shelves-006_wsiqwr.jpg",
+      "https://res.cloudinary.com/dxtrf2azn/image/upload/v1780888310/shelves-009_lg1u7u.jpg",
+      "https://res.cloudinary.com/dxtrf2azn/image/upload/v1780888415/shelves-011_b7mmya.jpg",
+      "https://res.cloudinary.com/dxtrf2azn/image/upload/v1780888333/shelves-012_uyljnq.jpg",
+    ],
   },
 ];

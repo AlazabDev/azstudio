@@ -161,7 +161,7 @@ export function Card({ card }: { card: CardData }) {
         {/* Background image */}
         <div
           className="card-image"
-          style={{ backgroundImage: `url(${card.image})` }}
+          style={{ backgroundImage: `url(${imageAt(card.image, 1200)})` }}
         />
       </Link>
     </div>

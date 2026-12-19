@@ -37,8 +37,8 @@ const About = () => {
       {/* CTA image section */}
       <div className="relative w-full h-[60vh] min-h-[400px] overflow-hidden">
         <img
-          src="https://images.unsplash.com/photo-1486325212027-8081e485255e?w=2400&q=80"
-          alt="Architecture detail"
+          src="https://res.cloudinary.com/dxtrf2azn/image/upload/f_auto,q_auto,w_2400,c_limit/v1780884754/abuauf-002_wuo7og.jpg"
+          alt="Abu Auf retail interior with illuminated timber shelving"
           className="absolute inset-0 w-full h-full object-cover"
         />
         <div className="absolute inset-0 bg-black/50" />
