@@ -71,3 +71,30 @@ No production server, DNS, database, or existing account connection is modified.
 Concurrent main-branch asset-library work was reconciled into this branch.
 The /library legacy route redirects to the corresponding gallery collection;
 material subcollections support filtering and image detail pages support zoom.
+
+## Portfolio correction — 2026-12-19
+
+Branch: `portfolio-production`, based on the merged design site. The separate
+`/work` portfolio and 11 collection pages are now linked from the primary
+navigation and the homepage. The five Abu Auf collections contain 50 source
+images. The six reference collections contain 992 additional assets.
+The original PNG/JPEG/WebP delivery URLs were fetched successfully for all
+1,042 eligible assets in az, img and modern. Visual inspection of the Abu Auf
+and project archive contact sheets identified interior, kiosk, storefront,
+brand, architecture and reference imagery. The Cairo Gate name comes from
+the actual source mood board; related images are grouped visually, not
+claimed as completed construction. No unidentified client names, dates or
+delivery status are invented. Materials and 3D assets remain in the library.
+The production homepage uses a local copy of the original Abu Auf image
+`abuauf-005_pxztha.jpg`; each of the other ten collection covers is a resized CDN derivative stored locally for dependable initial rendering. Detail images retain their original CDN links.
+No database, account configuration or production deployment was modified.
+
+Portfolio QA: Node 24 typecheck and production build passed; 5/5 catalogue
+tests passed, including an exact 1,042-asset membership check. Desktop
+(1440px) and mobile (390px) browser smoke tests passed for all 11 routes,
+filters, keyboard/lightbox navigation, incremental loading and locale
+direction without uncaught JavaScript errors. In the isolated browser,
+remote image requests were fulfilled using the previously downloaded real
+CDN files because direct outbound browser access was unavailable. The
+original CDN downloads and ten resized cover downloads were verified
+separately. All eleven portfolio cover images are local site assets.

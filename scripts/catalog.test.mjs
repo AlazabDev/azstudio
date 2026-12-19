@@ -28,3 +28,20 @@ test("team photos match documented roster", () => {
     assert.ok(readme.includes(`team-${i}.jpg`));
   }
 });
+
+test("portfolio covers all 1042 project, retail and concept images exactly once", () => {
+  const groups = JSON.parse(readFileSync(new URL("../src/design/portfolio.generated.json",import.meta.url),"utf8"));
+  const byId = new Map(assets.map(a=>[a.id,a]));
+  const expected = assets.filter(a=>["designs","projects","retail"].includes(a.collection)).map(a=>a.id).sort();
+  const ids = groups.flatMap(g=>g.assetIds);
+  assert.equal(groups.length,11);
+  assert.equal(ids.length,1042);
+  assert.deepEqual(ids.sort(),expected);
+  assert.equal(new Set(groups.map(g=>g.slug)).size,groups.length);
+  for (const g of groups) {
+    assert.equal(g.assetIds.length,g.count);
+    assert.ok(g.assetIds.some(id=>byId.get(id)?.url===g.cover));
+    assert.ok(g.assetIds.every(id=>byId.get(id)?.group===g.group));
+  }
+  assert.equal(groups.filter(g=>g.category!=="reference").reduce((n,g)=>n+g.count,0),50);
+});

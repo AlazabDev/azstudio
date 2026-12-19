@@ -49,3 +49,14 @@ verification of the intended Supabase project and a separate submission design.
 See [production handoff](docs/production-handoff.md) for the deployment
 checklist. Serve the `dist/` directory with SPA route fallback and TLS on
 `design.alazab.com`. The app's metadata, sitemap and robots file use that domain.
+
+## Selected work
+
+`/work` is the project-oriented portfolio, separate from `/gallery` (asset
+library). Each collection has a permanent detail route, original photography
+or design-study images, accessible full-screen viewing, and a linked enquiry.
+`src/design/portfolio.generated.json` is the curated manifest: it groups all
+1,042 eligible visual assets from the modern, az and img inventories. The
+Abu Auf portfolio includes 50 assets across five collections. The other six
+collections are identified as reference material, not proven completed work.
+The catalogue test checks exact membership against the original inventories.

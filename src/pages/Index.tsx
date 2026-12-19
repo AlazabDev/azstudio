@@ -4,6 +4,8 @@ import { Page, CoverImage, CallToAction } from "@/design/components";
 import { useLocale } from "@/design/locale";
 import { SERVICES } from "@/design/site";
 import { featuredNames, localByName } from "@/design/local-designs";
+import { workGroups } from "@/design/portfolio";
+import { PortfolioCard } from "@/design/PortfolioCard";
 
 const icons = [Building2, Sofa, Store, Box, Ruler, Layers3];
 const featuredMaterials = [
@@ -19,11 +21,15 @@ export default function Index() {
         <span className="eyebrow">{t("العزب للتصميم المعماري والداخلي", "ALAZAB · Architecture & interiors")}</span>
         <h1>{t("نصمّم المساحات.", "Spaces designed")}<br/><em>{t("نصنع الفارق.", "around you.")}</em></h1>
         <p>{t("من الفكرة الأولى إلى أدق التفاصيل؛ تصميم معماري وداخلي يوازن بين الجمال والوظيفة وقابلية التنفيذ.", "From the first sketch to the smallest detail, architecture and interiors that balance aesthetics, function and buildability.")}</p>
-        <div className="hero-actions"><Link className="btn btn-navy" to="/gallery">{t("استكشف التصميمات", "Explore designs")}<ArrowUpRight size={19}/></Link><Link className="text-link" to="/contact">{t("ابدأ مشروعك", "Start your project")}<ArrowUpRight size={18}/></Link></div>
+        <div className="hero-actions"><Link className="btn btn-navy" to="/work">{t("استكشف أعمالنا", "Explore our work")}<ArrowUpRight size={19}/></Link><Link className="text-link" to="/contact">{t("ابدأ مشروعك", "Start your project")}<ArrowUpRight size={18}/></Link></div>
       </div>
-      <div className="hero-visual"><img src="/hero-poster.jpg" alt={t("تفاصيل معمارية معاصرة", "Contemporary architectural forms")} fetchPriority="high"/><div className="hero-caption"><span>{t("مرجع معماري", "Architectural reference")}</span></div></div>
+      <div className="hero-visual"><img src="/portfolio/abu-auf-retail.jpg" alt={t("تصميم داخلي لأبو عوف من أرشيف التصميم", "Abu Auf retail interior from the design archive")} fetchPriority="high"/><div className="hero-caption"><span>{t("أبو عوف | تصميم المتاجر", "Abu Auf | Retail interiors")}</span></div></div>
     </section>
     <section className="shell section-block">
+      <div className="section-heading"><div><p className="eyebrow">{t("من الأرشيف","From the archive")}</p><h2>{t("أعمال وتصميمات مختارة","Selected work & design")}</h2></div><Link className="text-link" to="/work">{t("معرض الأعمال كاملًا","View all work")}<ArrowUpRight size={19}/></Link></div>
+      <div className="work-grid">{workGroups.slice(0,4).map((group,i)=><PortfolioCard key={group.slug} group={group} eager={i<2}/>)}</div>
+    </section>
+    <section className="shell section-block no-top">
       <div className="section-heading"><div><p className="eyebrow">{t("مكتبة التصميم", "Design library")}</p><h2>{t("أفكار ملهمة لمساحاتك", "Ideas for your space")}</h2></div><Link to="/gallery?collection=designs" className="text-link">{t("كل التصميمات", "View all designs")}<ArrowUpRight size={19}/></Link></div>
       <div className="feature-grid">{featuredNames.map((name, index) => <Link key={name} to={`/project/${name}`} className="feature-card">
         <CoverImage src={localByName.get(name)!} alt={t("تصميم داخلي", "Interior design concept")} eager={index < 3}/>
